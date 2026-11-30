@@ -16,14 +16,14 @@ document.getElementById('f').addEventListener('load', async () => {
   w.open = (url) => { abierto = url; return null; };
   try {
     for (let i = 0; i < 50 && !d.querySelector('.producto'); i++) await espera(50);
-    ok(d.querySelectorAll('.producto').length === 10, '10 productos renderizados');
+    ok(d.querySelectorAll('.producto').length === 14, '14 productos renderizados');
     ok(d.querySelectorAll('[data-tema]').length === 6, 'chips de tema');
     ok(d.querySelector('[data-wa]').href.startsWith('https://wa.me/'), 'enlaces WhatsApp configurados');
     ok(d.querySelector('[data-tel]').href.startsWith('tel:+591'), 'enlace de llamada');
 
     d.querySelector('[data-edad="9+"]').click();
     const n9 = d.querySelectorAll('.producto').length;
-    ok(n9 > 0 && n9 < 10, `filtro 9+ (${n9})`);
+    ok(n9 > 0 && n9 < 14, `filtro 9+ (${n9})`);
     d.querySelector('[data-edad="todas"]').click();
 
     d.querySelector('[data-id="yupana"][data-accion="mas"]').click();
@@ -46,6 +46,15 @@ document.getElementById('f').addEventListener('load', async () => {
     const texto = abierto ? decodeURIComponent(abierto.split('text=')[1]) : '';
     ok(abierto?.startsWith('https://wa.me/'), 'abre WhatsApp');
     ok(/2 × Yupana/.test(texto) && /Bs 190/.test(texto) && /llamen/.test(texto) && /Santa Cruz/.test(texto), 'mensaje completo');
+
+    const radioFactura = form.querySelector('[name="factura"][value="si"]');
+    radioFactura.checked = true;
+    radioFactura.dispatchEvent(new Event('change', { bubbles: true }));
+    ok(d.getElementById('flotante-total').textContent === 'Bs 228', `total con factura ${d.getElementById('flotante-total').textContent}`);
+    form.requestSubmit();
+    const texto2 = decodeURIComponent(abierto.split('text=')[1]);
+    ok(/Con factura/.test(texto2) && /Total estimado: Bs 228/.test(texto2), 'mensaje con factura');
+    ok(d.querySelector('.producto img[src$=".webp"]') !== null, 'render 3D en tarjeta de engranajes');
 
     d.getElementById('vaciar').click();
     ok(d.getElementById('flotante').hidden, 'vaciar pedido');

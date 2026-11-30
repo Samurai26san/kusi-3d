@@ -23,14 +23,22 @@ export function formatearBs(monto) {
   return `Bs ${String(entero).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
 }
 
-export function totalPedido(items, catalogo) {
+// Recargo por emitir factura (impuestos de ley). Se aplica por unidad para que líneas y total cuadren.
+export const RECARGO_FACTURA = 0.2;
+
+export function precioFinal(precio, conFactura) {
+  return conFactura ? Math.round(precio * (1 + RECARGO_FACTURA)) : precio;
+}
+
+export function totalPedido(items, catalogo, conFactura = false) {
   return Object.entries(items ?? {}).reduce((suma, [id, cantidad]) => {
     const producto = catalogo.find((p) => p.id === id);
-    return producto ? suma + producto.precio * cantidad : suma;
+    return producto ? suma + precioFinal(producto.precio, conFactura) * cantidad : suma;
   }, 0);
 }
 
-export function armarMensaje({ nombre, telefono, ciudad, interes, contacto, mensaje, items = {} }, catalogo) {
+export function armarMensaje({ nombre, telefono, ciudad, interes, contacto, factura, mensaje, items = {} }, catalogo) {
+  const conFactura = factura === 'si';
   const tel = normalizarTelefonoBO(telefono);
   const lineas = [
     '¡Hola Kusi 3D! Quiero información sobre sus juguetes educativos.',
@@ -41,6 +49,7 @@ export function armarMensaje({ nombre, telefono, ciudad, interes, contacto, mens
   ];
   if (interes) lineas.push(`Soy: ${interes}`);
   if (contacto === 'llamada') lineas.push('Prefiero que me llamen a mi celular.');
+  lineas.push(conFactura ? `Con factura (+${RECARGO_FACTURA * 100} %)` : 'Sin factura');
 
   const elegidos = Object.entries(items)
     .map(([id, cantidad]) => ({ producto: catalogo.find((p) => p.id === id), cantidad }))
@@ -49,9 +58,9 @@ export function armarMensaje({ nombre, telefono, ciudad, interes, contacto, mens
   if (elegidos.length) {
     lineas.push('', 'Me interesa:');
     for (const { producto, cantidad } of elegidos) {
-      lineas.push(`• ${cantidad} × ${producto.nombre} — ${formatearBs(producto.precio * cantidad)}`);
+      lineas.push(`• ${cantidad} × ${producto.nombre} — ${formatearBs(precioFinal(producto.precio, conFactura) * cantidad)}`);
     }
-    lineas.push(`Total estimado: ${formatearBs(totalPedido(items, catalogo))}`);
+    lineas.push(`Total estimado: ${formatearBs(totalPedido(items, catalogo, conFactura))}`);
   }
 
   const nota = String(mensaje ?? '').trim();

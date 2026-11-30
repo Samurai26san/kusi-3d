@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kusi 3D — Juguetes educativos impresos en 3D en Bolivia</title>
-  <meta name="description" content="Juguetes educativos hechos en Bolivia con impresión 3D: rompecabezas de Bolivia, yupana, abecedario con Ñ y más. Pedidos por WhatsApp y envíos a los 9 departamentos.">
+  <meta name="description" content="Juguetes educativos hechos en Bolivia con impresión 3D: kits de engranajes, catapulta de Leonardo, praxinoscopio, mesa flotante de tensegridad y más. Pedidos por WhatsApp y envíos a los 9 departamentos.">
   <meta name="theme-color" content="#B3124E">
   <meta property="og:title" content="Kusi 3D — Juguetes que enseñan, hechos en Bolivia">
   <meta property="og:description" content="Juguetes educativos impresos en 3D. Pide por WhatsApp, enviamos a toda Bolivia.">
@@ -52,7 +52,7 @@
         <div class="hero__texto">
           <p class="etiqueta">Hecho en Bolivia · Impresión 3D</p>
           <h1>Juguetes que <span class="resalte">enseñan</span>, hechos aquí, capa por capa.</h1>
-          <p class="hero__bajada">Rompecabezas de Bolivia, yupana, abecedario con Ñ y más. Diseñamos e imprimimos en 3D juguetes educativos para que tus wawas aprendan jugando.</p>
+          <p class="hero__bajada">Kits de ciencia para armar: engranajes, catapulta, praxinoscopio y la mesa flotante. Diseñamos e imprimimos en 3D juguetes educativos para que tus wawas aprendan jugando.</p>
           <div class="hero__acciones">
             <a href="#catalogo" class="boton">Ver juguetes</a>
             <a data-wa="Hola Kusi 3D, quiero información sobre sus juguetes." href="#contacto" class="boton boton--whatsapp" target="_blank" rel="noopener">
@@ -198,6 +198,10 @@
             <p>Con QR desde cualquier banco, por transferencia bancaria o en efectivo en entregas personales en La Paz y El Alto.</p>
           </details>
           <details>
+            <summary>¿Emiten factura?</summary>
+            <p>Sí. Cada juguete tiene dos precios: el normal, sin factura, y el precio con factura, que suma un 20 % por los impuestos de ley. Elige la opción en el formulario de pedido y te enviamos la factura a nombre de tu NIT o CI.</p>
+          </details>
+          <details>
             <summary>¿Cuánto tarda mi pedido?</summary>
             <p>Entre 3 y 5 días hábiles para la mayoría de los juguetes. Los pedidos grandes para colegios o los diseños personalizados pueden tardar un poco más; te damos la fecha exacta al confirmar.</p>
           </details>
@@ -231,7 +235,7 @@
           <div id="resumen-pedido" class="resumen" hidden>
             <h3>Tu pedido</h3>
             <ul id="resumen-lista"></ul>
-            <p class="resumen__total">Total estimado: <b id="resumen-total"></b></p>
+            <p class="resumen__total">Total estimado: <b id="resumen-total"></b> <small id="resumen-factura"></small></p>
             <button type="button" class="enlace" id="vaciar">Vaciar pedido</button>
           </div>
 
@@ -269,6 +273,13 @@
             <div class="opciones">
               <label class="opcion"><input type="radio" name="contacto" value="whatsapp" checked> Por WhatsApp</label>
               <label class="opcion"><input type="radio" name="contacto" value="llamada"> Que me llamen</label>
+            </div>
+          </fieldset>
+          <fieldset class="campo campo--completo">
+            <legend>¿Necesitas factura?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="factura" value="no" checked> Sin factura</label>
+              <label class="opcion"><input type="radio" name="factura" value="si"> Con factura (+20 %)</label>
             </div>
           </fieldset>
           <div class="campo campo--completo">

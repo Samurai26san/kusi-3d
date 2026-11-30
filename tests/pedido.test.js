@@ -7,6 +7,7 @@ import {
   totalPedido,
   armarMensaje,
   urlWhatsApp,
+  precioFinal,
 } from '../js/pedido.js';
 
 test('normalizarTelefonoBO acepta celulares bolivianos en varios formatos', () => {
@@ -88,4 +89,26 @@ test('armarMensaje pide llamada cuando el cliente lo prefiere', () => {
 
 test('urlWhatsApp codifica el texto', () => {
   assert.equal(urlWhatsApp('59170000000', 'Hola & chau'), 'https://wa.me/59170000000?text=Hola%20%26%20chau');
+});
+
+test('precioFinal suma 20 % con factura y redondea a Bs enteros', () => {
+  assert.equal(precioFinal(120, false), 120);
+  assert.equal(precioFinal(120, true), 144);
+  assert.equal(precioFinal(85, true), 102); // 102,0
+  assert.equal(precioFinal(95, true), 114);
+  assert.equal(precioFinal(63, true), 76); // 75,6 → 76
+});
+
+test('totalPedido con factura usa el precio unitario con recargo', () => {
+  assert.equal(totalPedido({ a: 2, b: 1 }, catalogo, true), 384); // 144×2 + 96
+});
+
+test('armarMensaje indica si el pedido es con factura y ajusta montos', () => {
+  const con = armarMensaje({ nombre: 'Ana', telefono: '71234567', ciudad: 'Sucre', factura: 'si', items: { a: 1 } }, catalogo);
+  assert.match(con, /Con factura \(\+20 %\)/);
+  assert.match(con, /1 × Rompecabezas Bolivia — Bs 144/);
+  assert.match(con, /Total estimado: Bs 144/);
+  const sin = armarMensaje({ nombre: 'Ana', telefono: '71234567', ciudad: 'Sucre', items: { a: 1 } }, catalogo);
+  assert.match(sin, /Sin factura/);
+  assert.match(sin, /Total estimado: Bs 120/);
 });

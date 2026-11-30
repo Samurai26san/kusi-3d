@@ -1,5 +1,6 @@
 // Catálogo. Precios referenciales en bolivianos (Bs). Edita libremente.
 // edad: rango mínimo/máximo recomendado. ilustracion: clave del dibujo SVG en main.js.
+// imagen: render en img/ (reemplaza al dibujo). nuevo: muestra la insignia "Nuevo".
 export const CATEGORIAS = {
   bolivia: 'Bolivia y cultura',
   mates: 'Matemáticas',
@@ -9,6 +10,41 @@ export const CATEGORIAS = {
 };
 
 export const PRODUCTOS = [
+  {
+    id: 'engranajes-tablero',
+    nombre: 'Engranajes: tablero 8×8',
+    descripcion: 'Tablero de 25 × 25 cm, 13 engranajes de colores y manivela. Descubre por qué uno chico gira más rápido y uno grande tiene más fuerza.',
+    categoria: 'stem', edadMin: 6, edadMax: 12, precio: 180,
+    ilustracion: 'engranaje', nuevo: true, imagen: 'img/tablero_8x8.webp',
+  },
+  {
+    id: 'engranajes-rieles',
+    nombre: 'Engranajes: caja con rieles',
+    descripcion: '5 rieles con regla y pernos deslizables: arma trenes de engranajes en zigzag y mide la distancia entre ejes.',
+    categoria: 'stem', edadMin: 8, edadMax: 14, precio: 210,
+    ilustracion: 'engranaje', nuevo: true, imagen: 'img/caja_rieles.webp',
+  },
+  {
+    id: 'catapulta',
+    nombre: 'Catapulta de Leonardo',
+    descripcion: 'Arcos flexibles y trinquete para cargar y disparar. Elige 20°, 40° o 60° y descubre qué ángulo llega más lejos.',
+    categoria: 'stem', edadMin: 8, edadMax: 14, precio: 150,
+    ilustracion: 'engranaje', nuevo: true, imagen: 'img/catapulta.webp',
+  },
+  {
+    id: 'praxinoscopio',
+    nombre: 'Praxinoscopio de manivela',
+    descripcion: 'El juguete que dio origen al cine: gira la manivela y los dibujos cobran vida en el cono de 12 espejos.',
+    categoria: 'stem', edadMin: 6, edadMax: 12, precio: 160,
+    ilustracion: 'engranaje', nuevo: true, imagen: 'img/praxinoscopio.webp',
+  },
+  {
+    id: 'tensegridad',
+    nombre: 'Mesa flotante de tensegridad',
+    descripcion: 'Una plataforma que parece flotar, sostenida solo por hilos. Para armar y entender tensión y equilibrio.',
+    categoria: 'stem', edadMin: 9, edadMax: 16, precio: 90,
+    ilustracion: 'engranaje', nuevo: true, imagen: 'img/tensegridad.webp',
+  },
   {
     id: 'rompecabezas-bolivia',
     nombre: 'Rompecabezas de Bolivia',
@@ -36,13 +72,6 @@ export const PRODUCTOS = [
     descripcion: '27 letras en relieve con su base; ideales para formar sílabas y su nombre.',
     categoria: 'lenguaje', edadMin: 3, edadMax: 7, precio: 150,
     ilustracion: 'letras',
-  },
-  {
-    id: 'engranajes',
-    nombre: 'Kit de engranajes STEM',
-    descripcion: 'Placa perforada y 12 engranajes de colores para construir mecanismos que giran.',
-    categoria: 'stem', edadMin: 6, edadMax: 12, precio: 135,
-    ilustracion: 'engranaje',
   },
   {
     id: 'puerta-del-sol',

@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { PRODUCTOS, CATEGORIAS } from './productos.js';
-import { validarContacto, formatearBs, totalPedido, armarMensaje, urlWhatsApp } from './pedido.js';
+import { validarContacto, formatearBs, totalPedido, precioFinal, armarMensaje, urlWhatsApp } from './pedido.js';
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
 const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
@@ -29,6 +29,7 @@ pedido = Object.fromEntries(Object.entries(pedido).filter(([id, n]) => PRODUCTOS
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(pedido)); } catch { /* sin almacenamiento: no pasa nada */ } };
 
 const filtro = { edad: 'todas', tema: 'todos' };
+const conFactura = () => $('#formulario').elements.factura.value === 'si';
 
 function coincideEdad(p, rango) {
   if (rango === 'todas') return true;
@@ -57,8 +58,11 @@ const icono = (id) => {
 
 function tarjetaProducto(p) {
   const arte = el('div', { class: 'producto__arte', style: `background:${FONDO_CATEGORIA[p.categoria]}` });
-  arte.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${ARTE[p.ilustracion] ?? ''}</svg>`;
-  if (p.destacado) arte.append(el('span', { class: 'producto__insignia', text: 'Favorito' }));
+  if (p.imagen) arte.append(el('img', { src: p.imagen, alt: p.nombre, loading: 'lazy', width: '800', height: '600' }));
+  else arte.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${ARTE[p.ilustracion] ?? ''}</svg>`;
+  if (p.imagen) arte.append(el('span', { class: 'producto__referencial', text: 'Imagen referencial' }));
+  if (p.nuevo) arte.append(el('span', { class: 'producto__insignia', text: 'Nuevo' }));
+  else if (p.destacado) arte.append(el('span', { class: 'producto__insignia', text: 'Favorito' }));
   if (p.personalizado) arte.append(el('span', { class: 'producto__insignia', text: 'Personalizado' }));
 
   const cantidad = pedido[p.id] || 0;
@@ -71,7 +75,8 @@ function tarjetaProducto(p) {
     control = el('button', { type: 'button', class: 'boton agregar', 'data-accion': 'mas', 'data-id': p.id, 'aria-label': `Agregar ${p.nombre} a mi pedido` }, icono('i-mas'), 'Agregar');
   }
 
-  const precio = el('p', { class: 'precio' }, p.personalizado ? el('small', { text: 'desde ' }) : null, formatearBs(p.precio));
+  const precio = el('p', { class: 'precio' }, p.personalizado ? el('small', { text: 'desde ' }) : null, formatearBs(p.precio),
+    el('small', { class: 'precio__factura', text: `Con factura: ${formatearBs(precioFinal(p.precio, true))}` }));
   return el('li', { class: 'producto' },
     arte,
     el('div', { class: 'producto__cuerpo' },
@@ -92,7 +97,8 @@ function renderCatalogo() {
 }
 
 function renderPedido() {
-  const total = totalPedido(pedido, PRODUCTOS);
+  const factura = conFactura();
+  const total = totalPedido(pedido, PRODUCTOS, factura);
   const unidades = Object.values(pedido).reduce((a, b) => a + b, 0);
   const flotante = $('#flotante');
   flotante.hidden = unidades === 0;
@@ -103,9 +109,10 @@ function renderPedido() {
   resumen.hidden = unidades === 0;
   $('#resumen-lista').replaceChildren(...Object.entries(pedido).map(([id, n]) => {
     const p = PRODUCTOS.find((x) => x.id === id);
-    return el('li', { text: `${n} × ${p.nombre} — ${formatearBs(p.precio * n)}` });
+    return el('li', { text: `${n} × ${p.nombre} — ${formatearBs(precioFinal(p.precio, factura) * n)}` });
   }));
   $('#resumen-total').textContent = formatearBs(total);
+  $('#resumen-factura').textContent = factura ? 'Con factura (+20 %)' : 'Sin factura';
 }
 
 function cambiarCantidad(id, delta) {
@@ -175,6 +182,8 @@ function iniciarFormulario() {
     const { errores } = validarContacto(Object.fromEntries(new FormData(form)));
     mostrarErrores(errores);
   });
+
+  form.addEventListener('change', (e) => { if (e.target.name === 'factura') renderPedido(); });
 
   $('#vaciar').addEventListener('click', () => {
     pedido = {};
