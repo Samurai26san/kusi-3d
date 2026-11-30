@@ -1,0 +1,57 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Smoke test Kusi 3D</title>
+<!-- Prueba de humo en navegador: abre /tests/smoke.html con el servidor local. -->
+<pre id="r">corriendo…</pre>
+<iframe id="f" src="../index.html" width="1200" height="900"></iframe>
+<script>
+const out = [];
+const ok = (cond, nombre) => out.push(`${cond ? 'PASS' : 'FAIL'} ${nombre}`);
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+document.getElementById('f').addEventListener('load', async () => {
+  const w = document.getElementById('f').contentWindow;
+  const d = w.document;
+  let abierto = null;
+  w.open = (url) => { abierto = url; return null; };
+  try {
+    for (let i = 0; i < 50 && !d.querySelector('.producto'); i++) await espera(50);
+    ok(d.querySelectorAll('.producto').length === 10, '10 productos renderizados');
+    ok(d.querySelectorAll('[data-tema]').length === 6, 'chips de tema');
+    ok(d.querySelector('[data-wa]').href.startsWith('https://wa.me/'), 'enlaces WhatsApp configurados');
+    ok(d.querySelector('[data-tel]').href.startsWith('tel:+591'), 'enlace de llamada');
+
+    d.querySelector('[data-edad="9+"]').click();
+    const n9 = d.querySelectorAll('.producto').length;
+    ok(n9 > 0 && n9 < 10, `filtro 9+ (${n9})`);
+    d.querySelector('[data-edad="todas"]').click();
+
+    d.querySelector('[data-id="yupana"][data-accion="mas"]').click();
+    d.querySelector('[data-id="yupana"][data-accion="mas"]').click();
+    ok(!d.getElementById('flotante').hidden, 'barra de pedido visible');
+    ok(d.getElementById('flotante-total').textContent === 'Bs 190', `total flotante ${d.getElementById('flotante-total').textContent}`);
+    ok(d.activeElement?.dataset?.id === 'yupana', 'foco se mantiene en el control');
+
+    const form = d.getElementById('formulario');
+    form.requestSubmit();
+    ok(abierto === null, 'formulario vacío no abre WhatsApp');
+    ok(form.elements.nombre.getAttribute('aria-invalid') === 'true', 'marca error en nombre');
+    ok(d.activeElement === form.elements.nombre, 'foco al primer error');
+
+    form.elements.nombre.value = 'Ana';
+    form.elements.telefono.value = '71234567';
+    form.elements.ciudad.value = 'Santa Cruz';
+    form.querySelector('[value="llamada"]').checked = true;
+    form.requestSubmit();
+    const texto = abierto ? decodeURIComponent(abierto.split('text=')[1]) : '';
+    ok(abierto?.startsWith('https://wa.me/'), 'abre WhatsApp');
+    ok(/2 × Yupana/.test(texto) && /Bs 190/.test(texto) && /llamen/.test(texto) && /Santa Cruz/.test(texto), 'mensaje completo');
+
+    d.getElementById('vaciar').click();
+    ok(d.getElementById('flotante').hidden, 'vaciar pedido');
+  } catch (e) {
+    out.push('FAIL excepción: ' + e.message);
+  }
+  document.getElementById('r').textContent = out.join('\n') + '\nFIN';
+});
+</script>

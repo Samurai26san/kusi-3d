@@ -1,0 +1,31 @@
+# --- Copias locales de skills/agentes (no son código del sitio) ---
+vendor/
+.claude/
+
+# --- Dependencias y builds (por si algún día se agregan) ---
+node_modules/
+dist/
+build/
+
+# --- Secretos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python / caché ---
+__pycache__/
+*.pyc
+
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Logs y temporales ---
+*.log
+*.tmp

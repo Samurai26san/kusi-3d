@@ -1,0 +1,82 @@
+// Catálogo. Precios referenciales en bolivianos (Bs). Edita libremente.
+// edad: rango mínimo/máximo recomendado. ilustracion: clave del dibujo SVG en main.js.
+export const CATEGORIAS = {
+  bolivia: 'Bolivia y cultura',
+  mates: 'Matemáticas',
+  lenguaje: 'Lenguaje',
+  stem: 'Ciencia y STEM',
+  peques: 'Primera infancia',
+};
+
+export const PRODUCTOS = [
+  {
+    id: 'rompecabezas-bolivia',
+    nombre: 'Rompecabezas de Bolivia',
+    descripcion: 'Los 9 departamentos en piezas encajables, cada uno con su capital en relieve.',
+    categoria: 'bolivia', edadMin: 5, edadMax: 10, precio: 120,
+    ilustracion: 'mapa', destacado: true,
+  },
+  {
+    id: 'animales-bolivia',
+    nombre: 'Animales de Bolivia',
+    descripcion: 'Llama, cóndor, jucumari, jaguar y bufeo: 5 figuras para encajar con su silueta.',
+    categoria: 'peques', edadMin: 3, edadMax: 6, precio: 110,
+    ilustracion: 'llama', destacado: true,
+  },
+  {
+    id: 'yupana',
+    nombre: 'Yupana: el ábaco andino',
+    descripcion: 'El tablero de cálculo de nuestros ancestros, con fichas para sumar y restar.',
+    categoria: 'mates', edadMin: 5, edadMax: 10, precio: 95,
+    ilustracion: 'yupana', destacado: true,
+  },
+  {
+    id: 'abecedario',
+    nombre: 'Abecedario encajable con Ñ',
+    descripcion: '27 letras en relieve con su base; ideales para formar sílabas y su nombre.',
+    categoria: 'lenguaje', edadMin: 3, edadMax: 7, precio: 150,
+    ilustracion: 'letras',
+  },
+  {
+    id: 'engranajes',
+    nombre: 'Kit de engranajes STEM',
+    descripcion: 'Placa perforada y 12 engranajes de colores para construir mecanismos que giran.',
+    categoria: 'stem', edadMin: 6, edadMax: 12, precio: 135,
+    ilustracion: 'engranaje',
+  },
+  {
+    id: 'puerta-del-sol',
+    nombre: 'Puerta del Sol 3D',
+    descripcion: 'Rompecabezas tridimensional de Tiwanaku para armar y aprender su historia.',
+    categoria: 'bolivia', edadMin: 8, edadMax: 14, precio: 130,
+    ilustracion: 'puerta',
+  },
+  {
+    id: 'fracciones',
+    nombre: 'Pizza de fracciones',
+    descripcion: 'Círculos divididos en medios, tercios, cuartos y sextos para ver las fracciones.',
+    categoria: 'mates', edadMin: 6, edadMax: 10, precio: 85,
+    ilustracion: 'fracciones',
+  },
+  {
+    id: 'sistema-solar',
+    nombre: 'Sistema solar para armar',
+    descripcion: 'Sol y 8 planetas a escala didáctica con base giratoria. Incluye guía para colorear.',
+    categoria: 'stem', edadMin: 7, edadMax: 12, precio: 160,
+    ilustracion: 'planetas',
+  },
+  {
+    id: 'torre-formas',
+    nombre: 'Torre de formas y colores',
+    descripcion: 'Piezas grandes para apilar y clasificar por forma y color. Sin piezas pequeñas.',
+    categoria: 'peques', edadMin: 3, edadMax: 5, precio: 70,
+    ilustracion: 'torre',
+  },
+  {
+    id: 'nombre-personalizado',
+    nombre: 'Su nombre en piezas',
+    descripcion: 'El nombre de tu niño o niña en letras encajables, en los colores que elijas.',
+    categoria: 'lenguaje', edadMin: 3, edadMax: 8, precio: 60,
+    ilustracion: 'nombre', personalizado: true,
+  },
+];
