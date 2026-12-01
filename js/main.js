@@ -56,11 +56,18 @@ const icono = (id) => {
   return s;
 };
 
+const VISTAS = { iso: 'Vista 3D', frontal: 'Frente', trasera: 'Atrás' };
+
 function tarjetaProducto(p) {
   const arte = el('div', { class: 'producto__arte', style: `background:${FONDO_CATEGORIA[p.categoria]}` });
-  if (p.imagen) arte.append(el('img', { src: p.imagen, alt: p.nombre, loading: 'lazy', width: '800', height: '600' }));
-  else arte.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${ARTE[p.ilustracion] ?? ''}</svg>`;
-  if (p.imagen) arte.append(el('span', { class: 'producto__referencial', text: 'Imagen referencial' }));
+  if (p.imagen) {
+    arte.append(
+      el('img', { src: `${p.imagen}_iso.webp`, alt: `${p.nombre}, ${VISTAS.iso.toLowerCase()}`, loading: 'lazy', width: '1600', height: '1200' }),
+      el('span', { class: 'producto__referencial', text: 'Imagen referencial' }),
+      el('div', { class: 'producto__vistas', role: 'group', 'aria-label': `Vistas de ${p.nombre}` },
+        ...Object.entries(VISTAS).map(([v, texto]) => el('button', { type: 'button', 'data-vista': v, 'aria-pressed': String(v === 'iso'), text: texto }))),
+    );
+  } else arte.innerHTML = `<svg viewBox="0 0 120 90" aria-hidden="true">${ARTE[p.ilustracion] ?? ''}</svg>`;
   if (p.nuevo) arte.append(el('span', { class: 'producto__insignia', text: 'Nuevo' }));
   else if (p.destacado) arte.append(el('span', { class: 'producto__insignia', text: 'Favorito' }));
   if (p.personalizado) arte.append(el('span', { class: 'producto__insignia', text: 'Personalizado' }));
@@ -139,6 +146,16 @@ function iniciarFiltros() {
   });
 
   $('#lista-productos').addEventListener('click', (e) => {
+    const vista = e.target.closest('[data-vista]');
+    if (vista) {
+      const grupo = vista.parentElement;
+      const img = grupo.parentElement.querySelector('img');
+      const nombre = img.alt.split(', ')[0];
+      img.src = img.getAttribute('src').replace(/_(iso|frontal|trasera)\.webp$/, `_${vista.dataset.vista}.webp`);
+      img.alt = `${nombre}, ${vista.textContent.toLowerCase()}`;
+      grupo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === vista)));
+      return;
+    }
     const boton = e.target.closest('[data-accion]');
     if (!boton) return;
     const { id, accion } = boton.dataset;
