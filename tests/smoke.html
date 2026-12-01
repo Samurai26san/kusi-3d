@@ -19,7 +19,14 @@ document.getElementById('f').addEventListener('load', async () => {
     ok(d.querySelectorAll('.producto').length === 14, '14 productos renderizados');
     ok(d.querySelectorAll('[data-tema]').length === 6, 'chips de tema');
     ok(d.querySelector('[data-wa]').href.startsWith('https://wa.me/'), 'enlaces WhatsApp configurados');
-    ok(d.querySelector('[data-tel]').href.startsWith('tel:+591'), 'enlace de llamada');
+    ok(d.querySelector('[data-wa]').href.includes('59179548430'), 'número de WhatsApp real');
+    ok(!d.querySelector('[data-tel]'), 'sin teléfono fijo');
+
+    d.querySelector('[data-ver="yupana"]').click();
+    const dlg = d.getElementById('vistas');
+    ok(dlg.open && dlg.querySelectorAll('img').length === 3, 'cuadro con 3 vistas');
+    dlg.querySelector('.vistas__cerrar').click();
+    ok(!dlg.open, 'cierra el cuadro');
 
     d.querySelector('[data-edad="9+"]').click();
     const n9 = d.querySelectorAll('.producto').length;
